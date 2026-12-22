@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kasir Saku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">K</div>
+          <div>
+            <strong>Kasir Saku</strong>
+            <span>POS Modern</span>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-view="kasir">
+            <span class="nav-icon">▦</span>
+            <span>Kasir</span>
+          </button>
+          <button class="nav-item" data-view="produk">
+            <span class="nav-icon">▧</span>
+            <span>Produk</span>
+          </button>
+          <button class="nav-item" data-view="riwayat">
+            <span class="nav-icon">◷</span>
+            <span>Riwayat</span>
+          </button>
+        </nav>
+
+        <div class="store-card">
+          <div class="store-avatar">TM</div>
+          <div>
+            <strong>Toko Makmur</strong>
+            <span class="status-dot">Kasir aktif</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Transaksi Baru</p>
+            <h1>Kasir</h1>
+          </div>
+          <div class="top-actions">
+            <span id="clock"></span>
+            <button class="icon-button" title="Atur aplikasi">⚙</button>
+          </div>
+        </header>
+
+        <div id="kasir-view" class="view active-view">
+          <section class="catalog-panel">
+            <div class="catalog-toolbar">
+              <label class="search">
+                <span>⌕</span>
+                <input id="search" type="search" placeholder="Cari nama atau kode produk..." />
+              </label>
+              <div class="category-tabs" id="categories"></div>
+            </div>
+            <div class="product-grid" id="product-grid"></div>
+          </section>
+
+          <aside class="cart-panel">
+            <div class="cart-header">
+              <div>
+                <p class="eyebrow">Pesanan saat ini</p>
+                <h2>Keranjang</h2>
+              </div>
+              <button id="clear-cart" class="text-button">Kosongkan</button>
+            </div>
+
+            <div class="customer-row">
+              <div class="customer-icon">👤</div>
+              <button id="customer-button">Pelanggan umum <span>⌄</span></button>
+            </div>
+
+            <div class="cart-items" id="cart-items"></div>
+
+            <div class="cart-summary">
+              <div class="summary-row"><span>Subtotal</span><strong id="subtotal">Rp0</strong></div>
+              <div class="summary-row discount-row">
+                <span>Diskon</span>
+                <label><input id="discount" type="number" min="0" max="100" value="0" />%</label>
+              </div>
+              <div class="summary-total"><span>Total</span><strong id="total">Rp0</strong></div>
+            </div>
+
+            <button id="checkout" class="checkout-button" disabled>
+              <span>Bayar</span>
+              <strong id="checkout-total">Rp0</strong>
+            </button>
+          </aside>
+        </div>
+
+        <div id="produk-view" class="view">
+          <div class="placeholder-card">
+            <h2>Manajemen Produk</h2>
+            <p>Produk yang tersedia dapat dikelola langsung dari katalog kasir.</p>
+          </div>
+        </div>
+
+        <div id="riwayat-view" class="view">
+          <div class="placeholder-card">
+            <h2>Riwayat Transaksi</h2>
+            <div id="history-list" class="history-list"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="payment-modal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Pembayaran</p>
+            <h2>Selesaikan transaksi</h2>
+          </div>
+          <button id="close-modal" class="icon-button">×</button>
+        </div>
+        <div class="payment-total">
+          <span>Total yang harus dibayar</span>
+          <strong id="payment-total">Rp0</strong>
+        </div>
+        <div class="payment-methods">
+          <button class="method active" data-method="Tunai">💵<span>Tunai</span></button>
+          <button class="method" data-method="QRIS">▦<span>QRIS</span></button>
+          <button class="method" data-method="Kartu">▰<span>Kartu</span></button>
+        </div>
+        <label class="cash-field">
+          <span>Uang diterima</span>
+          <input id="cash" type="number" min="0" placeholder="0" />
+        </label>
+        <div class="change-row"><span>Kembalian</span><strong id="change">Rp0</strong></div>
+        <button id="complete-payment" class="checkout-button">Selesaikan pembayaran</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
